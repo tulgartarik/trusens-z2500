@@ -1,6 +1,6 @@
 # Donanım
 
-Cihaz: TruSens Z2500. Pinler kart üzerinde ölçülerek çıkarıldı.
+Cihaz: TruSens Z-2500. Pinler kart üzerinde ölçülerek çıkarıldı.
 
 ![Bağlantılar](gorseller/baglantilar.svg)
 

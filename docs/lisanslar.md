@@ -1,4 +1,6 @@
-# Üçüncü taraf kodlar ve depoda olmayanlar
+# Lisanslar, üçüncü taraf kodlar ve depoda olmayanlar
+
+Bu proje için yazılan kod ve belgeler [MIT lisansı](../LICENSE) altındadır. Aşağıdaki üretici dosyaları MIT kapsamında değildir, kendi lisanslarında kalır. Üretici dosyalarında bu proje için yapılan değişiklikler de o dosyanın lisansına tabidir.
 
 ## Depodaki üretici kodları
 
@@ -9,7 +11,7 @@ Dosya başlarındaki telif ve lisans metinleri korunmuştur.
 | `gd32/*/Firmware/GD32F3x0_standard_peripheral`, `CMSIS/GD` ve şablon dosyaları | GigaDevice | BSD 3-Clause |
 | `gd32/*/Firmware/CMSIS/core_*.h` | Arm | BSD 3-Clause |
 | `gd32/*/gcc_startup`, `ldscripts` | Arm, GigaDevice | Apache 2.0 |
-| `cc2640/trusens_cc_ble_ana`: `Application`, `Startup`, `PROFILES`, `Include` ve `Trusens/Board.h`, `CC2640R2_LAUNCHXL*` (bir kısmı değiştirildi) | Texas Instruments | BSD 3-Clause |
+| `cc2640/trusens_cc_ble_ana`: `Application`, `Startup`, `PROFILES`, `Include`, `TOOLS` ve `Trusens/Board.h`, `CC2640R2_LAUNCHXL*` (bir kısmı değiştirildi) | Texas Instruments | BSD 3-Clause |
 | `android/TrusensApp/gradlew*`, `gradle/wrapper` | Gradle | Apache 2.0 |
 
 ## Depoda olmayanlar

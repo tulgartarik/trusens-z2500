@@ -1,6 +1,8 @@
-# TruSens Z2500 için sıfırdan yazılmış yazılım
+# TruSens Z-2500 Custom Firmware
 
-Bu depo, TruSens Z2500 hava temizleyicinin kartındaki **üç yonganın yazılımını**, bunların bağlandığı **sunucuyu** ve cihazı yöneten **Android uygulamasını** içerir. Cihaz hem Bluetooth ile yakından hem de internet üzerinden uzaktan yönetilir ve kendini internetten günceller.
+Hava temizleyici için sıfırdan yazılmış, açık kaynaklı yazılım: GD32, CC2640, ESP8266, sunucu ve Android uygulaması. Resmî TruSens/ACCO yazılımı değildir.
+
+Bu depo, TruSens Z-2500 hava temizleyicinin kartındaki **üç yonganın yazılımını**, bunların bağlandığı **sunucuyu** ve cihazı yöneten **Android uygulamasını** içerir. Cihaz hem Bluetooth ile yakından hem de internet üzerinden uzaktan yönetilir ve kendini internetten günceller.
 
 Buradaki sürüm **v1.1.1**'dir: her şeyin kabloyla sıfırdan yüklendiği ana sürüm. Derlenmiş dosya yoktur, kaynak kodun tamamı buradadır.
 
@@ -38,7 +40,7 @@ Buradaki sürüm **v1.1.1**'dir: her şeyin kabloyla sıfırdan yüklendiği ana
 2. [Donanım](docs/donanim.md): pinler, tuşlar, LED'ler, bağlantılar
 3. [Derleme ve kabloyla yükleme](docs/kurulum.md): baştan sona adımlar ve kullanılan araçlar
 4. [Kendi sunucum ve anahtarlarım](docs/kendi-sunucum.md): isteğe bağlı
-5. [Üçüncü taraf kodlar ve depoda olmayanlar](docs/lisanslar.md)
+5. [Lisanslar, üçüncü taraf kodlar ve depoda olmayanlar](docs/lisanslar.md)
 
 ## Kısaca kurulum
 
@@ -54,3 +56,9 @@ Kod hazır haliyle projenin sunucusuna bağlanır. Güncelleme imzalarının öz
 - v1.1.1 kabloyla gerçek cihaza yüklendi. Üç yonganın internetten güncellenmesi önceki sürümlerde gerçek cihazda çalıştı, bu ana sürümde henüz denenmedi.
 - Filtre dolma sınırları (HEPA 10 g, karbon 5 g) ve fısıltı hızı geçici değerlerdir.
 - İyonlaştırıcı pini bilinmiyor, kodda çıkışı boştur. Telefona bildirim gönderme henüz yazılmadı.
+
+## Lisans
+
+Bu proje için yazılan kod ve belgeler [MIT lisansı](LICENSE) altındadır: serbestçe kullanabilir, değiştirebilir ve paylaşabilirsiniz, telif ve lisans metnini korumanız yeterlidir.
+
+MIT lisansı üretici dosyalarını kapsamaz. Texas Instruments, GigaDevice, Arm ve Gradle dosyaları kendi lisanslarında kalır, bu dosyaların başındaki metinler geçerlidir. Espressif'in SDK'sı depoda yoktur, derlerken kendi lisansıyla ayrıca indirilir. Ayrıntılar: [Lisanslar](docs/lisanslar.md).
