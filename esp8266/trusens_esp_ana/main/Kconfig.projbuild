@@ -1,0 +1,40 @@
+menu "Trusens"
+
+config TRUSENS_FW_VERSION
+    int "ESP yazilim surumu (manifest 'esp.version' ile karsilastirilir)"
+    default 1
+    range 1 2147483647
+
+config TRUSENS_PRODUCT
+    string "Urun adi (manifest 'product' alani bununla ayni olmali)"
+    default "trusens-z2500"
+
+config TRUSENS_SERVER_URL
+    string "Sunucu internet adresi"
+    default "http://ota.example.com:8092/trusens"
+    help
+        Yalniz imzali cihaz isteklerini kabul eder (srvlink.h).
+
+config TRUSENS_LAN_URL
+    string "Sunucu ev agi adresi (ilk kayit ve yedek)"
+    default "http://192.168.1.10:8080/trusens"
+
+config TRUSENS_CHECK_INTERVAL_MIN
+    int "Guncelleme kontrol araligi (dakika)"
+    default 60
+    range 1 10080
+
+config TRUSENS_SENSOR_MIN_MS
+    int "SensorPod verisini sunucuya gonderme araligi, en az (ms)"
+    default 1000
+    range 200 600000
+    help
+        CC2640'tan gelen her yeni SensorPod paketi <adres>/sensor adresine
+        POST edilir. Iki gonderim arasinda en az bu kadar beklenir; arada
+        gelen paketlerden yalnizca en sonuncusu gonderilir.
+
+config TRUSENS_CC_BAUD
+    int "CC2640 UART hizi"
+    default 115200
+
+endmenu

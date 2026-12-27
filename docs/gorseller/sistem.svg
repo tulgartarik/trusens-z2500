@@ -1,0 +1,60 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1120 520' width='1120' height='520' role='img' font-family='Segoe UI,Roboto,Helvetica,Arial,sans-serif'><title>Sistem: kim kiminle konuşuyor</title><desc>Sensör, üç yonga, sunucu ve telefon arasındaki bağlantılar</desc>
+<defs><marker id='mgd' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#2E7D52'/></marker><marker id='mcc' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#2F5FA8'/></marker><marker id='mesp' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#B8621B'/></marker><marker id='msrv' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#6A4A9C'/></marker><marker id='mtel' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#B23A55'/></marker><marker id='mn' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#5B6570'/></marker></defs>
+<rect width='1120' height='520' rx='14' fill='#FFFFFF'/>
+<text x='28' y='40' font-size='20' font-weight='700' fill='#1F2933' text-anchor='start'>Sistem: kim kiminle konuşuyor</text>
+<rect x='215' y='70' width='585' height='420' rx='14' fill='none' stroke='#9AA5B1' stroke-dasharray='7 5'/>
+<text x='230' y='92' font-size='13' font-weight='600' fill='#5B6570' text-anchor='start'>Hava temizleyicinin içi</text>
+<rect x='24' y='180' width='150' height='120' rx='10' fill='#F1F3F5' stroke='#5B6570' stroke-width='1.6'/>
+<text x='99.0' y='206' font-size='16' font-weight='700' fill='#5B6570' text-anchor='middle'>SensorPod</text>
+<text x='99.0' y='228' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>AQI, sıcaklık, nem</text>
+<text x='99.0' y='247' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>VOC, PM1</text>
+<text x='99.0' y='266' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>PM2.5, PM10</text>
+<rect x='240' y='180' width='150' height='120' rx='10' fill='#E3F0E8' stroke='#2E7D52' stroke-width='1.6'/>
+<text x='315.0' y='206' font-size='16' font-weight='700' fill='#2E7D52' text-anchor='middle'>GD32F330</text>
+<text x='315.0' y='228' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>ana denetleyici</text>
+<text x='315.0' y='247' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>fan, tuşlar, LED</text>
+<text x='315.0' y='266' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>filtre sayaçları</text>
+<rect x='435' y='180' width='150' height='120' rx='10' fill='#E4ECF7' stroke='#2F5FA8' stroke-width='1.6'/>
+<text x='510.0' y='206' font-size='16' font-weight='700' fill='#2F5FA8' text-anchor='middle'>CC2640R2F</text>
+<text x='510.0' y='228' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>Bluetooth</text>
+<text x='510.0' y='247' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>köprü</text>
+<text x='510.0' y='266' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>PIN denetimi</text>
+<rect x='630' y='180' width='150' height='120' rx='10' fill='#FBEBDD' stroke='#B8621B' stroke-width='1.6'/>
+<text x='705.0' y='206' font-size='16' font-weight='700' fill='#B8621B' text-anchor='middle'>ESP8266</text>
+<text x='705.0' y='228' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>WiFi</text>
+<text x='705.0' y='247' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>güncelleme deposu</text>
+<text x='705.0' y='266' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>haftalık program</text>
+<rect x='910' y='180' width='180' height='120' rx='10' fill='#EEE8F6' stroke='#6A4A9C' stroke-width='1.6'/>
+<text x='1000.0' y='206' font-size='16' font-weight='700' fill='#6A4A9C' text-anchor='middle'>Sunucu</text>
+<text x='1000.0' y='228' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>kayıt ve geçmiş</text>
+<text x='1000.0' y='247' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>komutlar</text>
+<text x='1000.0' y='266' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>imzalı yayınlar</text>
+<rect x='410' y='370' width='200' height='96' rx='10' fill='#F1F3F5' stroke='#5B6570' stroke-width='1.6'/>
+<text x='510.0' y='396' font-size='16' font-weight='700' fill='#5B6570' text-anchor='middle'>Kart çıkışları</text>
+<text x='510.0' y='418' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>fan, UV lamba, buzzer</text>
+<text x='510.0' y='437' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>LED&#x27;ler, 3 haneli gösterge</text>
+<rect x='910' y='378' width='180' height='96' rx='10' fill='#FBE6EA' stroke='#B23A55' stroke-width='1.6'/>
+<text x='1000.0' y='404' font-size='16' font-weight='700' fill='#B23A55' text-anchor='middle'>Telefon</text>
+<text x='1000.0' y='426' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>Android uygulaması</text>
+<line x1='174' y1='240' x2='238' y2='240' stroke='#5B6570' stroke-width='2' marker-end='url(#mn)'/>
+<rect x='183.5' y='209.5' width='45.0' height='18.5' fill='#FFFFFF'/>
+<text x='206' y='222' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>nRF24</text>
+<line x1='390' y1='240' x2='433' y2='240' stroke='#2E7D52' stroke-width='2' marker-end='url(#mgd)' marker-start='url(#mgd)'/>
+<rect x='365.0' y='155.5' width='94.00000000000001' height='18.5' fill='#FFFFFF'/>
+<text x='412' y='168' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>SPI, 80 bayt</text>
+<line x1='585' y1='240' x2='628' y2='240' stroke='#2F5FA8' stroke-width='2' marker-end='url(#mcc)' marker-start='url(#mcc)'/>
+<rect x='564.5' y='155.5' width='87.00000000000001' height='18.5' fill='#FFFFFF'/>
+<text x='608' y='168' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>UART 115200</text>
+<line x1='780' y1='240' x2='908' y2='240' stroke='#B8621B' stroke-width='2' marker-end='url(#mesp)' marker-start='url(#mesp)'/>
+<rect x='805.0' y='209.5' width='80.0' height='18.5' fill='#FFFFFF'/>
+<text x='845' y='222' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>WiFi, HTTP</text>
+<rect x='801.5' y='253.5' width='87.00000000000001' height='18.5' fill='#FFFFFF'/>
+<text x='845' y='266' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>HMAC imzalı</text>
+<line x1='1000' y1='300' x2='1000' y2='376' stroke='#6A4A9C' stroke-width='2' marker-end='url(#msrv)' marker-start='url(#msrv)'/>
+<rect x='977.5' y='331.5' width='45.0' height='18.5' fill='#FFFFFF'/>
+<text x='1000' y='344' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>HTTPS</text>
+<path d='M315,300 L315,418 L408,418' fill='none' stroke='#2E7D52' stroke-width='2' marker-end='url(#mgd)'/>
+<path d='M510,302 L510,335 L700,335 L700,440 L908,440' fill='none' stroke='#B23A55' stroke-width='2' marker-end='url(#mtel)' marker-start='url(#mtel)'/>
+<rect x='704.5' y='417.5' width='171.00000000000003' height='18.5' fill='#FFFFFF'/>
+<text x='790' y='430' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>Bluetooth (yakındayken)</text>
+</svg>

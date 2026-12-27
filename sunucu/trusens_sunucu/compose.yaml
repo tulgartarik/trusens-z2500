@@ -1,0 +1,11 @@
+name: trusens
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8090:8000"   # yalniz nginx erisir
+    volumes:
+      - ./data:/data
+    logging:
+      options: { max-size: "10m", max-file: "3" }

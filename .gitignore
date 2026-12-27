@@ -1,0 +1,41 @@
+# GIZLI: hicbir zaman depoya konmaz
+*.pem
+!esp8266/trusens_esp_ana/main/ota_pub.pem
+*.jks
+*.keystore
+*.p12
+keystore.properties
+sdkconfig
+sdkconfig.old
+.env
+sunucu/trusens_sunucu/data/
+ota_anahtar/
+
+# Derleme ciktilari
+*.bin
+*.hex
+*.elf
+*.out
+*.map
+*.o
+*.obj
+*.lst
+*.apk
+*.aab
+build/
+GD ARM MCU Debug/
+GD ARM MCU Release/
+FlashROM_StackLibrary/
+kablo_v*/
+esp8266/trusens_esp_ana/sunucu/
+.gradle/
+.idea/
+.kotlin/
+local.properties
+__pycache__/
+.pytest_cache/
+
+# TI SDK'dan kopyalanan dosyalar (lisansi yeniden dagitima izin vermiyor)
+cc2640/trusens_cc_ble_ana/PROFILES/gatt_uuid.c
+cc2640/trusens_cc_ble_ana/PROFILES/gatt_uuid.h
+cc2640/trusens_cc_ble_ana/PROFILES/gattservapp_util.c

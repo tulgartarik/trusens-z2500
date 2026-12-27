@@ -1,0 +1,42 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1150 400' width='1150' height='400' role='img' font-family='Segoe UI,Roboto,Helvetica,Arial,sans-serif'><title>İnternetten güncelleme</title><desc>İmzalı yayının üç yongaya dağıtılması</desc>
+<defs><marker id='mgd' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#2E7D52'/></marker><marker id='mcc' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#2F5FA8'/></marker><marker id='mesp' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#B8621B'/></marker><marker id='msrv' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#6A4A9C'/></marker><marker id='mtel' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#B23A55'/></marker><marker id='mn' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#5B6570'/></marker></defs>
+<rect width='1150' height='400' rx='14' fill='#FFFFFF'/>
+<text x='28' y='40' font-size='20' font-weight='700' fill='#1F2933' text-anchor='start'>İnternetten güncelleme</text>
+<rect x='28' y='80' width='176' height='120' rx='10' fill='#F1F3F5' stroke='#5B6570' stroke-width='1.6'/>
+<text x='116.0' y='106' font-size='16' font-weight='700' fill='#5B6570' text-anchor='middle'>1. Bilgisayar</text>
+<text x='116.0' y='128' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>yayinla.bat</text>
+<text x='116.0' y='147' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>derlemeleri paketler,</text>
+<text x='116.0' y='166' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>özel anahtarla imzalar</text>
+<line x1='204' y1='140' x2='249' y2='140' stroke='#5B6570' stroke-width='2' marker-end='url(#mn)'/>
+<rect x='251' y='80' width='176' height='120' rx='10' fill='#EEE8F6' stroke='#6A4A9C' stroke-width='1.6'/>
+<text x='339.0' y='106' font-size='16' font-weight='700' fill='#6A4A9C' text-anchor='middle'>2. Sunucu</text>
+<text x='339.0' y='128' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>paketi saklar,</text>
+<text x='339.0' y='147' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>telefondan onay</text>
+<text x='339.0' y='166' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>bekler</text>
+<line x1='427' y1='140' x2='472' y2='140' stroke='#6A4A9C' stroke-width='2' marker-end='url(#msrv)'/>
+<rect x='474' y='80' width='176' height='120' rx='10' fill='#FBEBDD' stroke='#B8621B' stroke-width='1.6'/>
+<text x='562.0' y='106' font-size='16' font-weight='700' fill='#B8621B' text-anchor='middle'>3. ESP8266</text>
+<text x='562.0' y='128' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>imzayı doğrular,</text>
+<text x='562.0' y='147' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>önce kendini,</text>
+<text x='562.0' y='166' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>sonra diğerlerini</text>
+<line x1='650' y1='140' x2='695' y2='140' stroke='#B8621B' stroke-width='2' marker-end='url(#mesp)'/>
+<rect x='697' y='80' width='176' height='120' rx='10' fill='#E4ECF7' stroke='#2F5FA8' stroke-width='1.6'/>
+<text x='785.0' y='106' font-size='16' font-weight='700' fill='#2F5FA8' text-anchor='middle'>4. CC2640</text>
+<text x='785.0' y='128' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>boot2 yeni yazılımı</text>
+<text x='785.0' y='147' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>ESP&#x27;den çeker</text>
+<text x='785.0' y='166' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>ve yazar</text>
+<line x1='873' y1='140' x2='918' y2='140' stroke='#2F5FA8' stroke-width='2' marker-end='url(#mcc)'/>
+<rect x='920' y='80' width='176' height='120' rx='10' fill='#E3F0E8' stroke='#2E7D52' stroke-width='1.6'/>
+<text x='1008.0' y='106' font-size='16' font-weight='700' fill='#2E7D52' text-anchor='middle'>5. GD32</text>
+<text x='1008.0' y='128' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>bootloader yazılımı</text>
+<text x='1008.0' y='147' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>CC2640 üzerinden</text>
+<text x='1008.0' y='166' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>çeker ve yazar</text>
+<path d='M339,300 L339,204' fill='none' stroke='#B23A55' stroke-width='2' marker-end='url(#mtel)'/>
+<rect x='251' y='300' width='176' height='66' rx='10' fill='#FBE6EA' stroke='#B23A55' stroke-width='1.6'/>
+<text x='339.0' y='326' font-size='16' font-weight='700' fill='#B23A55' text-anchor='middle'>Telefon</text>
+<text x='339.0' y='348' font-size='13' font-weight='400' fill='#1F2933' text-anchor='middle'>&quot;Onayla ve kur&quot;</text>
+<text x='470' y='290' font-size='14.5' font-weight='700' fill='#1F2933' text-anchor='start'>Elektrik kesilirse ne olur?</text>
+<text x='470' y='316' font-size='12' font-weight='400' fill='#1F2933' text-anchor='start'>• Bootloader&#x27;lar internetten güncellemede hiç silinmez; yarım kalan yazılım CRC kontrolünde yakalanır, yeniden çekilir.</text>
+<text x='470' y='339' font-size='12' font-weight='400' fill='#1F2933' text-anchor='start'>• ESP yeni sürümü denemede açar; 3 açılışta onaylanmazsa önceki sürüme döner.</text>
+<text x='470' y='362' font-size='12' font-weight='400' fill='#1F2933' text-anchor='start'>• ESP, diğer iki yonganın önceki sürümünü de saklar.</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1150 470' width='1150' height='470' role='img' font-family='Segoe UI,Roboto,Helvetica,Arial,sans-serif'><title>Cihaz nasıl sahiplenilir</title><desc>PIN belirleme ve uzaktan erişimin açılması</desc>
+<defs><marker id='mgd' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#2E7D52'/></marker><marker id='mcc' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#2F5FA8'/></marker><marker id='mesp' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#B8621B'/></marker><marker id='msrv' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#6A4A9C'/></marker><marker id='mtel' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#B23A55'/></marker><marker id='mn' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#5B6570'/></marker></defs>
+<rect width='1150' height='470' rx='14' fill='#FFFFFF'/>
+<text x='28' y='40' font-size='20' font-weight='700' fill='#1F2933' text-anchor='start'>Cihaz nasıl sahiplenilir</text>
+<line x1='150' y1='96' x2='150' y2='450' stroke='#CBD2D9' stroke-width='1.5'/><rect x='82' y='62' width='136' height='34' rx='8' fill='#FBE6EA' stroke='#B23A55'/>
+<text x='150' y='84' font-size='14' font-weight='700' fill='#B23A55' text-anchor='middle'>Telefon</text>
+<line x1='430' y1='96' x2='430' y2='450' stroke='#CBD2D9' stroke-width='1.5'/><rect x='362' y='62' width='136' height='34' rx='8' fill='#E4ECF7' stroke='#2F5FA8'/>
+<text x='430' y='84' font-size='14' font-weight='700' fill='#2F5FA8' text-anchor='middle'>CC2640</text>
+<line x1='710' y1='96' x2='710' y2='450' stroke='#CBD2D9' stroke-width='1.5'/><rect x='642' y='62' width='136' height='34' rx='8' fill='#FBEBDD' stroke='#B8621B'/>
+<text x='710' y='84' font-size='14' font-weight='700' fill='#B8621B' text-anchor='middle'>ESP8266</text>
+<line x1='990' y1='96' x2='990' y2='450' stroke='#CBD2D9' stroke-width='1.5'/><rect x='922' y='62' width='136' height='34' rx='8' fill='#EEE8F6' stroke='#6A4A9C'/>
+<text x='990' y='84' font-size='14' font-weight='700' fill='#6A4A9C' text-anchor='middle'>Sunucu</text>
+<line x1='153' y1='135' x2='427' y2='135' stroke='#B23A55' stroke-width='2' marker-end='url(#mtel)'/>
+<rect x='197.5' y='114.5' width='185.00000000000003' height='18.5' fill='#FFFFFF'/>
+<text x='290.0' y='127' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>Bluetooth: tara ve bağlan</text>
+<line x1='427' y1='168' x2='153' y2='168' stroke='#2F5FA8' stroke-width='2' marker-end='url(#mcc)'/>
+<rect x='243.0' y='147.5' width='94.00000000000001' height='18.5' fill='#FFFFFF'/>
+<text x='290.0' y='160' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>&quot;sahibi yok&quot;</text>
+<line x1='153' y1='201' x2='427' y2='201' stroke='#B23A55' stroke-width='2' marker-end='url(#mtel)'/>
+<rect x='176.5' y='180.5' width='227.00000000000003' height='18.5' fill='#FFFFFF'/>
+<text x='290.0' y='193' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>6 haneli PIN + telefon anahtarı</text>
+<text x='446' y='228' font-size='12.5' font-weight='400' fill='#2F5FA8' text-anchor='start'>PIN kalıcı belleğe yazılır</text>
+<line x1='433' y1='255' x2='707' y2='255' stroke='#2F5FA8' stroke-width='2' marker-end='url(#mcc)'/>
+<rect x='488.0' y='234.5' width='164.00000000000003' height='18.5' fill='#FFFFFF'/>
+<text x='570.0' y='247' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>PAIR: telefon anahtarı</text>
+<line x1='153' y1='288' x2='427' y2='288' stroke='#B23A55' stroke-width='2' marker-end='url(#mtel)'/>
+<rect x='218.5' y='267.5' width='143.0' height='18.5' fill='#FFFFFF'/>
+<text x='290.0' y='280' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>WiFi adı ve şifresi</text>
+<line x1='433' y1='321' x2='707' y2='321' stroke='#2F5FA8' stroke-width='2' marker-end='url(#mcc)'/>
+<rect x='537.0' y='300.5' width='66.0' height='18.5' fill='#FFFFFF'/>
+<text x='570.0' y='313' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>WIFI_SET</text>
+<line x1='713' y1='354' x2='987' y2='354' stroke='#B8621B' stroke-width='2' marker-end='url(#mesp)'/>
+<rect x='750.5' y='333.5' width='199.00000000000003' height='18.5' fill='#FFFFFF'/>
+<text x='850.0' y='346' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>ilk kayıt (şifreli anahtar)</text>
+<line x1='713' y1='387' x2='987' y2='387' stroke='#B8621B' stroke-width='2' marker-end='url(#mesp)'/>
+<rect x='764.5' y='366.5' width='171.00000000000003' height='18.5' fill='#FFFFFF'/>
+<text x='850.0' y='379' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>telefonu tanıt (imzalı)</text>
+<line x1='987' y1='425' x2='153' y2='425' stroke='#6A4A9C' stroke-width='2' marker-end='url(#msrv)'/>
+<rect x='379.5' y='405.5' width='381.00000000000006' height='18.5' fill='#FFFFFF'/>
+<text x='570' y='418' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>&quot;Uzaktan erişim açık&quot;: artık evin dışından da çalışır</text>
+</svg>

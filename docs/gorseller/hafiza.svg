@@ -1,0 +1,60 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1150 470' width='1150' height='470' role='img' font-family='Segoe UI,Roboto,Helvetica,Arial,sans-serif'><title>Yongaların hafızası</title><desc>Flash yerleşimleri</desc>
+<defs><marker id='mgd' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#2E7D52'/></marker><marker id='mcc' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#2F5FA8'/></marker><marker id='mesp' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#B8621B'/></marker><marker id='msrv' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#6A4A9C'/></marker><marker id='mtel' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#B23A55'/></marker><marker id='mn' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#5B6570'/></marker></defs>
+<rect width='1150' height='470' rx='14' fill='#FFFFFF'/>
+<text x='28' y='40' font-size='20' font-weight='700' fill='#1F2933' text-anchor='start'>Yongaların hafızası</text>
+<text x='28' y='85' font-size='14.5' font-weight='700' fill='#2E7D52' text-anchor='start'>GD32F330R8: 64 KB, başlangıç 0x08000000</text>
+<rect x='28' y='95' width='160' height='62' fill='#E3F0E8' stroke='#2E7D52'/>
+<text x='108.0' y='122' font-size='12.5' font-weight='600' fill='#1F2933' text-anchor='middle'>bootloader</text>
+<text x='108.0' y='141' font-size='11.5' font-weight='400' fill='#46525E' text-anchor='middle'>8 KB</text>
+<rect x='188' y='95' width='610' height='62' fill='#FFFFFF' stroke='#2E7D52'/>
+<text x='493.0' y='122' font-size='12.5' font-weight='600' fill='#1F2933' text-anchor='middle'>uygulama</text>
+<text x='493.0' y='141' font-size='11.5' font-weight='400' fill='#46525E' text-anchor='middle'>0x08002000, 53 KB</text>
+<rect x='798' y='95' width='180' height='62' fill='#E3F0E8' stroke='#2E7D52'/>
+<text x='888.0' y='122' font-size='12.5' font-weight='600' fill='#1F2933' text-anchor='middle'>ayarlar ve sayaçlar</text>
+<text x='888.0' y='141' font-size='11.5' font-weight='400' fill='#46525E' text-anchor='middle'>0x0800F400, 2 KB</text>
+<rect x='978' y='95' width='140' height='62' fill='#FFFFFF' stroke='#2E7D52'/>
+<text x='1048.0' y='122' font-size='12.5' font-weight='600' fill='#1F2933' text-anchor='middle'>sürüm bilgisi</text>
+<text x='1048.0' y='141' font-size='11.5' font-weight='400' fill='#46525E' text-anchor='middle'>0x0800FC00, 1 KB</text>
+<text x='28' y='205' font-size='14.5' font-weight='700' fill='#2F5FA8' text-anchor='start'>CC2640R2F: 128 KB</text>
+<rect x='28' y='215' width='550' height='62' fill='#E4ECF7' stroke='#2F5FA8'/>
+<text x='303.0' y='242' font-size='12.5' font-weight='600' fill='#1F2933' text-anchor='middle'>uygulama (Bluetooth + köprü)</text>
+<text x='303.0' y='261' font-size='11.5' font-weight='400' fill='#46525E' text-anchor='middle'>0x00000, 112 KB</text>
+<rect x='578' y='215' width='135' height='62' fill='#FFFFFF' stroke='#2F5FA8'/>
+<text x='645.5' y='242' font-size='12.5' font-weight='600' fill='#1F2933' text-anchor='middle'>sürüm bilgisi</text>
+<text x='645.5' y='261' font-size='11.5' font-weight='400' fill='#46525E' text-anchor='middle'>0x1C000, 4 KB</text>
+<rect x='713' y='215' width='135' height='62' fill='#E4ECF7' stroke='#2F5FA8'/>
+<text x='780.5' y='242' font-size='12.5' font-weight='600' fill='#1F2933' text-anchor='middle'>boot2</text>
+<text x='780.5' y='261' font-size='11.5' font-weight='400' fill='#46525E' text-anchor='middle'>0x1D000, 4 KB</text>
+<rect x='848' y='215' width='135' height='62' fill='#FFFFFF' stroke='#2F5FA8'/>
+<text x='915.5' y='242' font-size='12.5' font-weight='600' fill='#1F2933' text-anchor='middle'>PIN, eşleşme</text>
+<text x='915.5' y='261' font-size='11.5' font-weight='400' fill='#46525E' text-anchor='middle'>0x1E000, 4 KB</text>
+<rect x='983' y='215' width='135' height='62' fill='#E4ECF7' stroke='#2F5FA8'/>
+<text x='1050.5' y='242' font-size='12.5' font-weight='600' fill='#1F2933' text-anchor='middle'>CCFG</text>
+<text x='1050.5' y='261' font-size='11.5' font-weight='400' fill='#46525E' text-anchor='middle'>0x1F000, 4 KB</text>
+<text x='28' y='325' font-size='14.5' font-weight='700' fill='#B8621B' text-anchor='start'>ESP8266: 2 MB harici</text>
+<rect x='28' y='335' width='90' height='62' fill='#FBEBDD' stroke='#B8621B'/>
+<text x='73.0' y='362' font-size='12.5' font-weight='600' fill='#1F2933' text-anchor='middle'>sistem</text>
+<text x='73.0' y='381' font-size='11.5' font-weight='400' fill='#46525E' text-anchor='middle'>0x0, 64 KB</text>
+<rect x='118' y='335' width='230' height='62' fill='#FFFFFF' stroke='#B8621B'/>
+<text x='233.0' y='362' font-size='12.5' font-weight='600' fill='#1F2933' text-anchor='middle'>ESP yazılımı A</text>
+<text x='233.0' y='381' font-size='11.5' font-weight='400' fill='#46525E' text-anchor='middle'>0x10000, 768 KB</text>
+<rect x='348' y='335' width='100' height='62' fill='#FBEBDD' stroke='#B8621B'/>
+<text x='398.0' y='362' font-size='12.5' font-weight='600' fill='#1F2933' text-anchor='middle'>CC2640 A</text>
+<text x='398.0' y='381' font-size='11.5' font-weight='400' fill='#46525E' text-anchor='middle'>128 KB</text>
+<rect x='448' y='335' width='100' height='62' fill='#FFFFFF' stroke='#B8621B'/>
+<text x='498.0' y='362' font-size='12.5' font-weight='600' fill='#1F2933' text-anchor='middle'>CC2640 B</text>
+<text x='498.0' y='381' font-size='11.5' font-weight='400' fill='#46525E' text-anchor='middle'>128 KB</text>
+<rect x='548' y='335' width='230' height='62' fill='#FBEBDD' stroke='#B8621B'/>
+<text x='663.0' y='362' font-size='12.5' font-weight='600' fill='#1F2933' text-anchor='middle'>ESP yazılımı B</text>
+<text x='663.0' y='381' font-size='11.5' font-weight='400' fill='#46525E' text-anchor='middle'>0x110000, 768 KB</text>
+<rect x='778' y='335' width='90' height='62' fill='#FFFFFF' stroke='#B8621B'/>
+<text x='823.0' y='362' font-size='12.5' font-weight='600' fill='#1F2933' text-anchor='middle'>GD32 A</text>
+<text x='823.0' y='381' font-size='11.5' font-weight='400' fill='#46525E' text-anchor='middle'>64 KB</text>
+<rect x='868' y='335' width='90' height='62' fill='#FBEBDD' stroke='#B8621B'/>
+<text x='913.0' y='362' font-size='12.5' font-weight='600' fill='#1F2933' text-anchor='middle'>GD32 B</text>
+<text x='913.0' y='381' font-size='11.5' font-weight='400' fill='#46525E' text-anchor='middle'>64 KB</text>
+<rect x='958' y='335' width='160' height='62' fill='#FFFFFF' stroke='#B8621B'/>
+<text x='1038.0' y='362' font-size='12.5' font-weight='600' fill='#1F2933' text-anchor='middle'>boş</text>
+<text x='1038.0' y='381' font-size='11.5' font-weight='400' fill='#46525E' text-anchor='middle'>64 KB</text>
+<text x='28' y='435' font-size='12' font-weight='400' fill='#5B6570' text-anchor='start'>Kutuların genişliği okunabilirlik için seçildi, gerçek boyutla orantılı değildir.</text>
+</svg>

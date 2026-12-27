@@ -1,0 +1,55 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1150 560' width='1150' height='560' role='img' font-family='Segoe UI,Roboto,Helvetica,Arial,sans-serif'><title>Ölçüm ve komut nasıl yol alır</title><desc>Ölçümün telefona, komutun cihaza gidişi</desc>
+<defs><marker id='mgd' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#2E7D52'/></marker><marker id='mcc' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#2F5FA8'/></marker><marker id='mesp' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#B8621B'/></marker><marker id='msrv' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#6A4A9C'/></marker><marker id='mtel' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#B23A55'/></marker><marker id='mn' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#5B6570'/></marker></defs>
+<rect width='1150' height='560' rx='14' fill='#FFFFFF'/>
+<text x='28' y='40' font-size='20' font-weight='700' fill='#1F2933' text-anchor='start'>Ölçüm ve komut nasıl yol alır</text>
+<line x1='100' y1='96' x2='100' y2='540' stroke='#CBD2D9' stroke-width='1.5'/><rect x='32' y='62' width='136' height='34' rx='8' fill='#F1F3F5' stroke='#5B6570'/>
+<text x='100' y='84' font-size='14' font-weight='700' fill='#5B6570' text-anchor='middle'>SensorPod</text>
+<line x1='290' y1='96' x2='290' y2='540' stroke='#CBD2D9' stroke-width='1.5'/><rect x='222' y='62' width='136' height='34' rx='8' fill='#E3F0E8' stroke='#2E7D52'/>
+<text x='290' y='84' font-size='14' font-weight='700' fill='#2E7D52' text-anchor='middle'>GD32</text>
+<line x1='480' y1='96' x2='480' y2='540' stroke='#CBD2D9' stroke-width='1.5'/><rect x='412' y='62' width='136' height='34' rx='8' fill='#E4ECF7' stroke='#2F5FA8'/>
+<text x='480' y='84' font-size='14' font-weight='700' fill='#2F5FA8' text-anchor='middle'>CC2640</text>
+<line x1='670' y1='96' x2='670' y2='540' stroke='#CBD2D9' stroke-width='1.5'/><rect x='602' y='62' width='136' height='34' rx='8' fill='#FBEBDD' stroke='#B8621B'/>
+<text x='670' y='84' font-size='14' font-weight='700' fill='#B8621B' text-anchor='middle'>ESP8266</text>
+<line x1='860' y1='96' x2='860' y2='540' stroke='#CBD2D9' stroke-width='1.5'/><rect x='792' y='62' width='136' height='34' rx='8' fill='#EEE8F6' stroke='#6A4A9C'/>
+<text x='860' y='84' font-size='14' font-weight='700' fill='#6A4A9C' text-anchor='middle'>Sunucu</text>
+<line x1='1050' y1='96' x2='1050' y2='540' stroke='#CBD2D9' stroke-width='1.5'/><rect x='982' y='62' width='136' height='34' rx='8' fill='#FBE6EA' stroke='#B23A55'/>
+<text x='1050' y='84' font-size='14' font-weight='700' fill='#B23A55' text-anchor='middle'>Telefon</text>
+<text x='28' y='126' font-size='12' font-weight='700' fill='#5B6570' text-anchor='start'>ÖLÇÜM</text>
+<line x1='103' y1='145' x2='287' y2='145' stroke='#5B6570' stroke-width='2' marker-end='url(#mn)'/>
+<rect x='134.0' y='124.5' width='122.00000000000001' height='18.5' fill='#FFFFFF'/>
+<text x='195.0' y='137' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>18 baytlık paket</text>
+<line x1='293' y1='175' x2='477' y2='175' stroke='#2E7D52' stroke-width='2' marker-end='url(#mgd)'/>
+<rect x='338.0' y='154.5' width='94.00000000000001' height='18.5' fill='#FFFFFF'/>
+<text x='385.0' y='167' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>saniyede bir</text>
+<line x1='483' y1='205' x2='667' y2='205' stroke='#2F5FA8' stroke-width='2' marker-end='url(#mcc)'/>
+<rect x='549.0' y='184.5' width='52.00000000000001' height='18.5' fill='#FFFFFF'/>
+<text x='575.0' y='197' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>SENSOR</text>
+<line x1='673' y1='235' x2='857' y2='235' stroke='#B8621B' stroke-width='2' marker-end='url(#mesp)'/>
+<rect x='718.0' y='214.5' width='94.00000000000001' height='18.5' fill='#FFFFFF'/>
+<text x='765.0' y='227' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>POST /sensor</text>
+<line x1='863' y1='265' x2='1047' y2='265' stroke='#6A4A9C' stroke-width='2' marker-end='url(#msrv)'/>
+<rect x='894.0' y='244.5' width='122.00000000000001' height='18.5' fill='#FFFFFF'/>
+<text x='955.0' y='257' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>canlı akış (SSE)</text>
+<line x1='483' y1='290' x2='1047' y2='290' stroke='#2F5FA8' stroke-width='2' marker-end='url(#mcc)' stroke-dasharray='6 5'/>
+<rect x='599.0' y='270.5' width='332.00000000000006' height='18.5' fill='#FFFFFF'/>
+<text x='765' y='283' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>yakındaysa doğrudan Bluetooth bildirimi (A001)</text>
+<text x='28' y='340' font-size='12' font-weight='700' fill='#5B6570' text-anchor='start'>KOMUT</text>
+<line x1='1047' y1='360' x2='863' y2='360' stroke='#B23A55' stroke-width='2' marker-end='url(#mtel)'/>
+<rect x='915.0' y='339.5' width='80.0' height='18.5' fill='#FFFFFF'/>
+<text x='955.0' y='352' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>örn. hız 2</text>
+<line x1='857' y1='390' x2='673' y2='390' stroke='#6A4A9C' stroke-width='2' marker-end='url(#msrv)'/>
+<rect x='707.5' y='369.5' width='115.00000000000001' height='18.5' fill='#FFFFFF'/>
+<text x='765.0' y='382' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>sonraki cevapta</text>
+<line x1='667' y1='420' x2='483' y2='420' stroke='#B8621B' stroke-width='2' marker-end='url(#mesp)'/>
+<rect x='528.0' y='399.5' width='94.00000000000001' height='18.5' fill='#FFFFFF'/>
+<text x='575.0' y='412' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>STATE cevabı</text>
+<line x1='477' y1='450' x2='293' y2='450' stroke='#2F5FA8' stroke-width='2' marker-end='url(#mcc)'/>
+<rect x='338.0' y='429.5' width='94.00000000000001' height='18.5' fill='#FFFFFF'/>
+<text x='385.0' y='442' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>STATE cevabı</text>
+<line x1='293' y1='485' x2='1047' y2='485' stroke='#2E7D52' stroke-width='2' marker-end='url(#mgd)'/>
+<rect x='448.0' y='465.5' width='444.00000000000006' height='18.5' fill='#FFFFFF'/>
+<text x='670' y='478' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>yeni durum aynı yoldan geri döner, uygulama ekranı güncellenir</text>
+<line x1='1047' y1='518' x2='483' y2='518' stroke='#B23A55' stroke-width='2' marker-end='url(#mtel)' stroke-dasharray='6 5'/>
+<rect x='599.0' y='498.5' width='332.00000000000006' height='18.5' fill='#FFFFFF'/>
+<text x='765' y='511' font-size='12.5' font-weight='400' fill='#46525E' text-anchor='middle'>yakındaysa komut doğrudan Bluetooth ile (A005)</text>
+</svg>
