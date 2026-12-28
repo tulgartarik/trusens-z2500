@@ -4,9 +4,13 @@
  * Imza: X-Trusens-Sig = hex HMAC-SHA256(anahtar, METHOD \n yol \n ctr \n govde)
  * ctr = acilis sayisi (NVS) ve ardindan 9 haneli istek sayisi; hep artar.
  * Sunucu eski ctr'yi reddettigi icin istekler tek kilit altinda gonderilir.
+ *
+ * Cevap: X-Trusens-RSig = hex HMAC-SHA256(anahtar, R \n yol \n ctr \n durum \n govde)
+ * ctr istegin ctr'sidir, bu yuzden eski bir cevap yeniden oynatilamaz.
  */
 #include <string.h>
 #include <stdio.h>
+#include <strings.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "freertos/semphr.h"
@@ -83,11 +87,13 @@ static bool url_path(const char *url, const char **p, size_t *n)
     return true;
 }
 
-static bool sign(esp_http_client_handle_t cl, const char *method, const char *url, const char *body)
+/* ctr: gonderilen sayac (cevap imzasi icin) */
+static bool sign(esp_http_client_handle_t cl, const char *method, const char *url, const char *body,
+                 char ctr[24])
 {
     mbedtls_md_context_t md;
     const mbedtls_md_info_t *info = mbedtls_md_info_from_type(MBEDTLS_MD_SHA256);
-    char ctr[24], hex[65];
+    char hex[65];
     uint8_t mac[32];
     const char *p;
     size_t pl;
@@ -96,7 +102,7 @@ static bool sign(esp_http_client_handle_t cl, const char *method, const char *ur
     if (info == NULL || !url_path(url, &p, &pl)) {
         return false;
     }
-    snprintf(ctr, sizeof(ctr), "%u%09u", (unsigned)reset_log_boots(), (unsigned)++s_n);
+    snprintf(ctr, 24, "%u%09u", (unsigned)reset_log_boots(), (unsigned)++s_n);
     mbedtls_md_init(&md);
     r = mbedtls_md_setup(&md, info, 1);
     if (r == 0) {
@@ -122,16 +128,30 @@ static bool sign(esp_http_client_handle_t cl, const char *method, const char *ur
 }
 
 typedef struct {
-    char  *buf;
+    char  *buf;                           /* NULL: govde saklanmaz */
     size_t max, len;
     bool   full;
+    bool   check;                         /* imza hesaplaniyor (md) */
+    bool   bad;
+    char   sig[65];
+    mbedtls_md_context_t md;
 } reply_t;
 
 static esp_err_t on_http(esp_http_client_event_t *e)
 {
     reply_t *r = (reply_t *)e->user_data;
 
-    if (e->event_id == HTTP_EVENT_ON_DATA && r != NULL) {
+    if (e->event_id == HTTP_EVENT_ON_HEADER && r->check) {
+        if (strcasecmp(e->header_key, "X-Trusens-RSig") == 0) {
+            strncpy(r->sig, e->header_value, sizeof(r->sig) - 1);
+        }
+    } else if (e->event_id == HTTP_EVENT_ON_DATA) {
+        if (r->check && mbedtls_md_hmac_update(&r->md, (const uint8_t *)e->data, (size_t)e->data_len) != 0) {
+            r->bad = true;
+        }
+        if (r->buf == NULL) {
+            return ESP_OK;
+        }
         if (r->full || r->len + (size_t)e->data_len >= r->max) {
             r->full = true;
         } else {
@@ -142,11 +162,46 @@ static esp_err_t on_http(esp_http_client_event_t *e)
     return ESP_OK;
 }
 
-/* kilit altinda; HTTP kodu, baglanti hatasinda 0. reply NULL olabilir */
+/* cevap imzasini hesaplamaya basla; yalniz 200 kabul edildigi icin durum sabittir */
+static bool check_begin(reply_t *r, const char *url, const char *ctr)
+{
+    const mbedtls_md_info_t *info = mbedtls_md_info_from_type(MBEDTLS_MD_SHA256);
+    const char *p;
+    size_t pl;
+
+    mbedtls_md_init(&r->md);
+    r->check = true;
+    return info != NULL && url_path(url, &p, &pl) &&
+           mbedtls_md_setup(&r->md, info, 1) == 0 &&
+           mbedtls_md_hmac_starts(&r->md, s_key, KEY_LEN) == 0 &&
+           mbedtls_md_hmac_update(&r->md, (const uint8_t *)"R\n", 2) == 0 &&
+           mbedtls_md_hmac_update(&r->md, (const uint8_t *)p, pl) == 0 &&
+           mbedtls_md_hmac_update(&r->md, (const uint8_t *)"\n", 1) == 0 &&
+           mbedtls_md_hmac_update(&r->md, (const uint8_t *)ctr, strlen(ctr)) == 0 &&
+           mbedtls_md_hmac_update(&r->md, (const uint8_t *)"\n200\n", 5) == 0;
+}
+
+static bool check_end(reply_t *r)
+{
+    uint8_t mac[32], diff = 0;
+    char hex[65];
+    int i;
+
+    if (r->bad || mbedtls_md_hmac_finish(&r->md, mac) != 0) {
+        return false;
+    }
+    to_hex(hex, mac, sizeof(mac));
+    for (i = 0; i < 64; i++) {
+        diff |= (uint8_t)(hex[i] ^ r->sig[i]);
+    }
+    return diff == 0;
+}
+
+/* kilit altinda; HTTP kodu, baglanti hatasinda ya da cevap imzasi tutmazsa 0 */
 static int post_url(const char *from, const char *path, const char *body, int timeout_ms, bool with_sig,
                     reply_t *reply)
 {
-    char url[200];
+    char url[200], ctr[24];
     esp_http_client_config_t c = { 0 };
     esp_http_client_handle_t cl;
     int st = 0;
@@ -163,10 +218,18 @@ static int post_url(const char *from, const char *path, const char *body, int ti
     }
     esp_http_client_set_header(cl, "Content-Type", "application/json");
     esp_http_client_set_post_field(cl, body, (int)strlen(body));
-    if ((!with_sig || sign(cl, "POST", url, body)) && esp_http_client_perform(cl) == ESP_OK) {
+    if ((!with_sig || (sign(cl, "POST", url, body, ctr) && check_begin(reply, url, ctr))) &&
+        esp_http_client_perform(cl) == ESP_OK) {
         st = esp_http_client_get_status_code(cl);
     }
     esp_http_client_cleanup(cl);
+    if (st == 200 && with_sig && !check_end(reply)) {
+        ESP_LOGE(TAG, "%s: cevap imzasi yok ya da hatali", path);
+        st = 0;
+    }
+    if (reply->check) {
+        mbedtls_md_free(&reply->md);
+    }
     return st;
 }
 
@@ -246,6 +309,25 @@ static bool build_enroll(char *out, size_t n)
     return r == 0;
 }
 
+bool srv_seal(const uint8_t key[SRV_SEAL_LEN], char *n, char *ek)
+{
+    static const char L[] = "trusens-pair-key";
+    uint8_t m[sizeof(L) - 1 + SRV_SEAL_LEN], *r = m + sizeof(L) - 1, pad[32];
+    int i;
+
+    memcpy(m, L, sizeof(L) - 1);
+    esp_fill_random(r, SRV_SEAL_LEN);
+    if (mbedtls_md_hmac(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256), s_key, KEY_LEN, m, sizeof(m), pad) != 0) {
+        return false;
+    }
+    for (i = 0; i < SRV_SEAL_LEN; i++) {
+        pad[i] ^= key[i];
+    }
+    to_hex(n, r, SRV_SEAL_LEN);
+    to_hex(ek, pad, SRV_SEAL_LEN);
+    return true;
+}
+
 static bool enroll_gap(void)
 {
     return !s_enroll_tried || (xTaskGetTickCount() - s_enroll_t) >= pdMS_TO_TICKS(ENROLL_GAP_MS);
@@ -254,6 +336,7 @@ static bool enroll_gap(void)
 void srv_enroll(void)
 {
     static char body[336];                 /* bir kez hesaplanir (~1 sn P-256) */
+    reply_t r = { 0 };
     nvs_handle h;
     int st;
 
@@ -268,9 +351,9 @@ void srv_enroll(void)
         return;
     }
     xSemaphoreTake(s_lock, portMAX_DELAY);
-    st = post_url(CONFIG_TRUSENS_SERVER_URL, "dev/enroll", body, 10000, false, NULL);
+    st = post_url(CONFIG_TRUSENS_SERVER_URL, "dev/enroll", body, 10000, false, &r);
     if (st != 200 && st != 409) {
-        st = post_url(CONFIG_TRUSENS_LAN_URL, "dev/enroll", body, 5000, false, NULL);
+        st = post_url(CONFIG_TRUSENS_LAN_URL, "dev/enroll", body, 5000, false, &r);
     }
     xSemaphoreGive(s_lock);
     if (st != 200) {
@@ -342,8 +425,12 @@ void srv_set_confirmed(void)
 
 esp_err_t srv_post_reply(const char *path, const char *body, int timeout_ms, char *out, size_t max)
 {
-    reply_t r = { out, max, 0, false };
+    reply_t r = { 0 };
+    bool sig;
     int st;
+
+    r.buf = out;
+    r.max = max;
 
     if (!s_enrolled && s_confirmed) {
         if (out != NULL) {
@@ -352,11 +439,12 @@ esp_err_t srv_post_reply(const char *path, const char *body, int timeout_ms, cha
         return ESP_FAIL;                 /* once kayit */
     }
     xSemaphoreTake(s_lock, portMAX_DELAY);
-    st = post_url(base_url(), path, body, timeout_ms, s_enrolled, out != NULL ? &r : NULL);
+    sig = s_enrolled;
+    st = post_url(base_url(), path, body, timeout_ms, sig, &r);
     result_locked(st);
     xSemaphoreGive(s_lock);
     if (out != NULL) {
-        out[(st == 200 && !r.full) ? r.len : 0] = 0;
+        out[(st == 200 && sig && !r.full) ? r.len : 0] = 0;   /* imzasiz cevap islenmez */
     }
     if (st != 200) {
         ESP_LOGW(TAG, "%s gonderilemedi (HTTP %d)", path, st);
@@ -372,7 +460,7 @@ esp_err_t srv_post(const char *path, const char *body, int timeout_ms)
 
 esp_http_client_handle_t srv_get_open(const char *path, int *content_len)
 {
-    char url[200];
+    char url[200], ctr[24];
     esp_http_client_config_t c = { 0 };
     esp_http_client_handle_t cl;
     bool full = strncmp(path, "http://", 7) == 0 || strncmp(path, "https://", 8) == 0;
@@ -392,7 +480,7 @@ esp_http_client_handle_t srv_get_open(const char *path, int *content_len)
     c.buffer_size = 1024;
     cl = esp_http_client_init(&c);
     if (cl != NULL) {
-        if ((full || !s_enrolled || sign(cl, "GET", url, "")) && esp_http_client_open(cl, 0) == ESP_OK) {
+        if ((full || !s_enrolled || sign(cl, "GET", url, "", ctr)) && esp_http_client_open(cl, 0) == ESP_OK) {
             *content_len = esp_http_client_fetch_headers(cl);
             st = esp_http_client_get_status_code(cl);
         }

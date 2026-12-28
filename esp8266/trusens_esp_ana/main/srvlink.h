@@ -7,12 +7,14 @@
  * (enroll_pub.h) sifreli gider; duz HTTP'yi dinleyen okuyamaz. Kayit olmadan
  * sunucuya baska istek gitmez (deneme surumu haric: o ev agini imzasiz kullanir).
  * Kayittan sonra her istek HMAC-SHA256 imzalidir ve ust uste 2 hatada diger
- * adrese gecilir.
+ * adrese gecilir. Imzali POST'un cevabi da ayni anahtarla imzali olmali; degilse
+ * istek basarisiz sayilir ve cevap islenmez.
  */
 #ifndef SRVLINK_H
 #define SRVLINK_H
 
 #include <stdbool.h>
+#include <stdint.h>
 #include "esp_err.h"
 #include "esp_http_client.h"
 
@@ -25,7 +27,10 @@ void srv_enroll(void);
 bool srv_enrolled(void);
 /* POST <sunucu>/<path>; yalniz HTTP 200'de ESP_OK */
 esp_err_t srv_post(const char *path, const char *body, int timeout_ms);
-/* ayni, cevap govdesini de verir (sonu sifirli; sigmazsa bos dizi) */
+/* telefon anahtarini cihaz anahtariyla gizle; n ve ek 33 baytlik, hex (sunucu: pair_key) */
+#define SRV_SEAL_LEN 16
+bool srv_seal(const uint8_t key[SRV_SEAL_LEN], char *n, char *ek);
+/* ayni, cevap govdesini de verir (sonu sifirli; sigmazsa ya da istek imzasizsa bos dizi) */
 #define SRV_REPLY_MAX 1024
 extern char srv_reply_buf[SRV_REPLY_MAX];    /* yalniz sensor gorevi kullanir */
 esp_err_t srv_post_reply(const char *path, const char *body, int timeout_ms, char *out, size_t max);

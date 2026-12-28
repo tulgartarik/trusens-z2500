@@ -18,7 +18,8 @@ FastAPI + SQLite (Docker), önünde nginx. Sunucu: Ubuntu 26.04 (iot-server), ku
 - `POST /dev/cmd_result {"id","cmd","status":0,"state":"<16 bayt hex>"}`; `POST /dev/state {"id","state"}`.
 - Komut 30 sn içinde işlenmezse düşer; cevapsız komut 3 sn'de bir yeniden verilir, ESP aynı `id`'yi bir kez uygular. GD32'ye giden kimlik 1 bayt: `id & 0xFF`.
 - `POST /dev/enroll {"id","key":"<32 bayt hex>"}` (v8 ve öncesi, yalnız ev ağı) ya da `{"id","epk","ct","mac"}` (v9, `app/enroll.py`) bir kez. Sonra her POST: `X-Trusens-Ctr` (hep artan, reset sonrası da), `X-Trusens-Sig` = hex HMAC-SHA256(anahtar, `POST\n<yol>\n<ctr>\n<gövde>`). GET isteklerinde ayrıca `X-Trusens-Id`, gövde boş, yol sorgusuz. İstekler sırayla gönderilmeli.
-- `POST /dev/pair {"id","key":"<16 bayt hex>","name","only"}` ve `POST /dev/reset {"id"}` yalnız imzalı kabul edilir.
+- Cevap imzası: imzalı her POST'un cevabında `X-Trusens-RSig` = hex HMAC-SHA256(anahtar, `R\n<yol>\n<isteğin ctr'si>\n<durum>\n<gövde>`). ESP v2 imzasız ya da yanlış imzalı cevabı yok sayar.
+- `POST /dev/pair {"id","n":"<16 bayt hex>","ek","name","only"}` (ESP v2; `ek` = telefon anahtarı XOR HMAC(cihaz anahtarı, `trusens-pair-key` n) ilk 16 bayt) ya da eski biçim `{"id","key":"<16 bayt hex>","name","only"}`, ve `POST /dev/reset {"id"}` yalnız imzalı kabul edilir.
   Telefon Bluetooth PIN'iyle yetki alınca cihaz `pair` yollar; `key`, telefonun Bearer anahtarıdır. `only: true`
   (PIN belirlendi ya da değişti) diğer telefonları ve davetleri siler. `reset` (PIN sıfırlandı) hepsini siler.
 

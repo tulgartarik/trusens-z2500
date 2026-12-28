@@ -126,10 +126,9 @@ void pair_run(void)
 {
     static queue_t q;                    /* yalniz sensor gorevi */
     uint8_t e[ENT_LEN];
-    char id[13], key[2 * ESP_PAIR_KEY_LEN + 1], body[160];
+    char id[13], n[2 * SRV_SEAL_LEN + 1], ek[2 * SRV_SEAL_LEN + 1], body[208];
     uint32_t gen;
     esp_err_t r;
-    int i;
 
     xSemaphoreTake(s_lock, portMAX_DELAY);
     memcpy(e, s_q.e[0], sizeof(e));
@@ -140,12 +139,11 @@ void pair_run(void)
     if (e[0] == ESP_PAIR_RESET) {
         snprintf(body, sizeof(body), "{\"id\":\"%s\"}", id);
         r = srv_post("dev/reset", body, 5000);
+    } else if (!srv_seal(&e[1], n, ek)) {
+        r = ESP_FAIL;
     } else {
-        for (i = 0; i < (int)ESP_PAIR_KEY_LEN; i++) {
-            snprintf(&key[2 * i], 3, "%02x", e[1 + i]);
-        }
-        snprintf(body, sizeof(body), "{\"id\":\"%s\",\"key\":\"%s\",\"name\":\"%.*s\",\"only\":%s}",
-                 id, key, (int)e[17], (const char *)&e[ESP_PAIR_REQ_LEN],
+        snprintf(body, sizeof(body), "{\"id\":\"%s\",\"n\":\"%s\",\"ek\":\"%s\",\"name\":\"%.*s\",\"only\":%s}",
+                 id, n, ek, (int)e[17], (const char *)&e[ESP_PAIR_REQ_LEN],
                  e[0] == ESP_PAIR_ONLY ? "true" : "false");
         r = srv_post("dev/pair", body, 5000);
     }

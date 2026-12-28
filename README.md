@@ -4,7 +4,7 @@ Hava temizleyici için sıfırdan yazılmış, açık kaynaklı yazılım: GD32,
 
 Bu depo, TruSens Z-2500 hava temizleyicinin kartındaki **üç yonganın yazılımını**, bunların bağlandığı **sunucuyu** ve cihazı yöneten **Android uygulamasını** içerir. Cihaz hem Bluetooth ile yakından hem de internet üzerinden uzaktan yönetilir ve kendini internetten günceller.
 
-Buradaki sürüm **v1.1.1**'dir: her şeyin kabloyla sıfırdan yüklendiği ana sürüm. Derlenmiş dosya yoktur, kaynak kodun tamamı buradadır.
+Buradaki sürüm **v1.2.1**'dir: kabloyla sıfırdan yüklenen ana sürüm v1.1.1 üzerine güvenlik güncellemesi ([sürüm notları](SURUM_NOTLARI.md)). Derlenmiş dosya yoktur, kaynak kodun tamamı buradadır.
 
 > Bağımsız bir projedir. TruSens markası ACCO Brands'e aittir, bu projenin ACCO Brands ile bağlantısı yoktur.
 > Cihazın içini açmak ve yazılımını değiştirmek garantiyi bitirebilir. **Kartta şebeke gerilimi olabilir: kablo bağlamadan önce fişi çekin.** Kendi sorumluluğunuzda kullanın.
@@ -53,6 +53,7 @@ Kod hazır haliyle projenin sunucusuna bağlanır. Güncelleme imzalarının öz
 
 ## Durum
 
+- v1.2.1 sunucusu gerçek sunucuda çalışıyor. ESP v2 derlendi ve bilgisayarda gerçek sunucu koduna karşı denendi, gerçek cihazdaki sonucu henüz yazılmadı.
 - v1.1.1 kabloyla gerçek cihaza yüklendi. Üç yonganın internetten güncellenmesi önceki sürümlerde gerçek cihazda çalıştı, bu ana sürümde henüz denenmedi.
 - Filtre dolma sınırları (HEPA 10 g, karbon 5 g) ve fısıltı hızı geçici değerlerdir.
 - İyonlaştırıcı pini bilinmiyor, kodda çıkışı boştur. Telefona bildirim gönderme henüz yazılmadı.

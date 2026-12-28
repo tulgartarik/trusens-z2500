@@ -26,6 +26,7 @@ from zoneinfo import ZoneInfo
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, Response, StreamingResponse
+from fastapi.routing import APIRoute
 from pydantic import BaseModel, Field
 
 from . import enroll as enr
@@ -37,6 +38,7 @@ from .live_page import LIVE_HTML
 FIELDS = ('aqi', 'temp', 'hum', 'voc', 'pm1', 'pm25', 'pm10')
 # Olanakli sinirlar. Ortalamalar dakikalik, aqi_max ise ham degerdir: bozuk tek paket de gorunur
 AQI_MAX, TEMP_MIN, TEMP_MAX, HUM_MIN, HUM_MAX = 999, -40, 85, 1, 100
+PM_MAX = 1000                 # ug/m3; VOC'un birimi belirsiz, yalniz eksi olamaz
 MINUTE_OK = f'aqi_max<={AQI_MAX} AND temp BETWEEN {TEMP_MIN} AND {TEMP_MAX} AND hum BETWEEN {HUM_MIN} AND {HUM_MAX}'
 HOUR_OK = (f'aqi_max<={AQI_MAX} AND temp_min>={TEMP_MIN} AND temp_max<={TEMP_MAX} '
            f'AND hum_min>={HUM_MIN} AND hum_max<={HUM_MAX}')
@@ -148,7 +150,31 @@ async def lifespan(_):
     db.close()
 
 
+def reply_signature(key: str, path: str, ctr: str, status: int, body: bytes) -> str:
+    """X-Trusens-RSig: hex HMAC-SHA256(anahtar, R \\n yol \\n istegin ctr'si \\n durum \\n govde).
+    ctr her istekte degistigi icin eski bir cevap yeniden oynatilamaz (esp srvlink.c)."""
+    msg = b'R\n%s\n%s\n%d\n' % (path.encode(), ctr.encode(), status) + body
+    return hmac.new(bytes.fromhex(key), msg, hashlib.sha256).hexdigest()
+
+
+class SignedRoute(APIRoute):
+    """Imzasi dogrulanmis cihaz POST'larinin cevabini cihazin anahtariyla imzalar."""
+
+    def get_route_handler(self):
+        handler = super().get_route_handler()
+
+        async def wrapped(req: Request):
+            resp = await handler(req)
+            who = getattr(req.state, 'signed', None)
+            if who and req.method == 'POST':
+                resp.headers['X-Trusens-RSig'] = reply_signature(*who, resp.status_code, resp.body)
+            return resp
+
+        return wrapped
+
+
 app = FastAPI(title='Trusens', lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+app.router.route_class = SignedRoute
 
 
 def push(dev_id, event, data):
@@ -207,6 +233,7 @@ def check_signature(req: Request, d, body: bytes):
     if int(ctr) <= d['ctr']:
         raise HTTPException(401, 'sayac eski')
     db.execute('UPDATE devices SET ctr=? WHERE id=?', (int(ctr), d['id']))
+    req.state.signed = (d['key'], req.url.path, ctr)
 
 
 async def device_request(req: Request, signed_only=False):
@@ -316,7 +343,8 @@ async def sensor(req: Request):
         if type(x) is not int or not -32768 <= x <= 65535:
             raise HTTPException(400, f + ' hatali')
         v[f] = x
-    if not (0 <= v['aqi'] <= AQI_MAX and TEMP_MIN <= v['temp'] <= TEMP_MAX and HUM_MIN <= v['hum'] <= HUM_MAX):
+    if not (0 <= v['aqi'] <= AQI_MAX and TEMP_MIN <= v['temp'] <= TEMP_MAX and HUM_MIN <= v['hum'] <= HUM_MAX
+            and v['voc'] >= 0 and all(0 <= v[f] <= PM_MAX for f in ('pm1', 'pm25', 'pm10'))):
         # bir alan bozuksa paketin tamami supheli: ne gecmise ne canli ekrana
         db.execute('INSERT INTO bad_packets(device_id,t,body) VALUES(?,?,?)', (d['id'], now(), json.dumps(j)[:400]))
         return device_reply(d, j)
@@ -424,19 +452,39 @@ async def enroll(req: Request):
     return {'ok': 1}
 
 
+def drop_phones(dev_id, where='1', args=()):
+    """Telefonlari sil; cihazin davetleri ve silinen telefonlarin bekleyen komutlari da duser. tx icinde cagrilir."""
+    sel = f'SELECT id FROM phones WHERE device_id=? AND {where}'
+    db.execute(f"UPDATE commands SET status='expired', updated=? WHERE device_id=? AND status IN ('queued','sent') "
+               f'AND phone_id IN ({sel})', (now(), dev_id, dev_id, *args))
+    db.execute('DELETE FROM invites WHERE device_id=?', (dev_id,))
+    return db.execute(f'DELETE FROM phones WHERE device_id=? AND {where}', (dev_id, *args)).rowcount
+
+
+def pair_key(d, j) -> str | None:
+    """ESP v2+: ek = anahtar XOR HMAC(cihaz anahtari, "trusens-pair-key" n)[:16]. Eski ESP acik "key" yollar."""
+    if 'ek' not in j:
+        key = str(j.get('key', '')).lower()
+        return key if re.fullmatch(r'[0-9a-f]{32}', key) else None
+    n, ek = str(j.get('n', '')), str(j['ek'])
+    if not (re.fullmatch(r'[0-9a-f]{32}', n) and re.fullmatch(r'[0-9a-f]{32}', ek)):
+        return None
+    pad = hmac.new(bytes.fromhex(d['key']), b'trusens-pair-key' + bytes.fromhex(n), hashlib.sha256).digest()
+    return bytes(a ^ b for a, b in zip(bytes.fromhex(ek), pad)).hex()
+
+
 @app.post('/trusens/dev/pair')
 async def dev_pair(req: Request):
     """BLE'den gelen telefon anahtari. Imzasiz cihazdan asla kabul edilmez."""
     d, j = await device_request(req, signed_only=True)
-    key = str(j.get('key', '')).lower()
-    if not re.fullmatch(r'[0-9a-f]{32}', key):
+    key = pair_key(d, j)
+    if key is None:
         raise HTTPException(400)
     name = str(j.get('name') or 'Telefon')[:40]
     only = j.get('only') is True         # PIN belirlendi ya da degisti: digerleri yeni PIN'i girmeli
     with tx(db):
         if only:
-            db.execute('DELETE FROM phones WHERE device_id=? AND token_hash<>?', (d['id'], h(key)))
-            db.execute('DELETE FROM invites WHERE device_id=?', (d['id'],))
+            drop_phones(d['id'], 'token_hash<>?', (h(key),))
         db.execute('INSERT OR IGNORE INTO phones(device_id,name,token_hash,created) VALUES(?,?,?,?)',
                    (d['id'], name, h(key), now()))
     if only:
@@ -448,8 +496,7 @@ async def dev_pair(req: Request):
 async def dev_reset(req: Request):
     d, _ = await device_request(req, signed_only=True)
     with tx(db):
-        db.execute('DELETE FROM phones WHERE device_id=?', (d['id'],))
-        db.execute('DELETE FROM invites WHERE device_id=?', (d['id'],))
+        drop_phones(d['id'])
     push(d['id'], 'close', {})
     return {'ok': 1}
 
@@ -709,7 +756,7 @@ async def telemetry(req: Request, step: int = 300, d=Depends(device)):
 @app.get('/api/devices/{dev_id}/live')
 async def live(p=Depends(phone), d=Depends(device)):
     q = asyncio.Queue(maxsize=16)
-    dev_id, pid = d['id'], p['id']
+    dev_id, token = d['id'], p['token_hash']     # id degil: silinen telefonun id'si yeniden verilebilir
 
     async def gen():
         listeners[dev_id].add(q)
@@ -719,12 +766,15 @@ async def live(p=Depends(phone), d=Depends(device)):
             while True:
                 try:
                     ev, data = await asyncio.wait_for(q.get(), 15)
-                    if ev == 'close' and not db.execute('SELECT 1 FROM phones WHERE id=?', (pid,)).fetchone():
-                        return
-                    if ev != 'close':
-                        yield 'event: %s\ndata: %s\n\n' % (ev, json.dumps(data))
                 except asyncio.TimeoutError:
+                    ev, data = None, None
+                # her olayda bakilir: dolu kuyrukta 'close' dusse de akis kapanir
+                if not db.execute('SELECT 1 FROM phones WHERE token_hash=?', (token,)).fetchone():
+                    return
+                if ev is None:
                     yield ': bekliyor\n\n'
+                elif ev != 'close':
+                    yield 'event: %s\ndata: %s\n\n' % (ev, json.dumps(data))
         finally:
             listeners[dev_id].discard(q)
             if not listeners[dev_id]:
@@ -828,7 +878,9 @@ async def phones(p=Depends(phone), d=Depends(device)):
 
 @app.delete('/api/devices/{dev_id}/phones/{pid}')
 async def remove_phone(pid: int, d=Depends(device)):
-    if not db.execute('DELETE FROM phones WHERE id=? AND device_id=?', (pid, d['id'])).rowcount:
+    if not db.execute('SELECT 1 FROM phones WHERE id=? AND device_id=?', (pid, d['id'])).fetchone():
         raise HTTPException(404)
+    with tx(db):
+        drop_phones(d['id'], 'id=?', (pid,))
     push(d['id'], 'close', {})
     return {'ok': True}

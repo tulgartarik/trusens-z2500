@@ -64,7 +64,7 @@ Ayrıntı: [`trusens_gatt.h`](../cc2640/trusens_cc_ble_ana/Trusens/trusens_gatt.
 |---|---|---|
 | GD32 ↔ CC2640 | SPI, mod 1, yaklaşık 1,3 MHz, DMA. Sabit 80 baytlık çerçeve, CRC32. GD32 başlatır, CC2640 hazır olunca DIO8'i yükseltir. | [`ota_proto.h`](../gd32/trusens_app_ana/inc/ota_proto.h) |
 | CC2640 ↔ ESP8266 | UART 115200. `55 AA` ile başlayan çerçeve, CRC32. CC2640 sorar, ESP cevaplar. | [`esp_proto.h`](../esp8266/trusens_esp_ana/main/esp_proto.h) |
-| ESP8266 ↔ sunucu | HTTP + JSON. Her istek cihaz anahtarıyla HMAC-SHA256 imzalı, sayaç eski isteğin tekrarını engeller. | [sunucu README](../sunucu/trusens_sunucu/README.md) |
+| ESP8266 ↔ sunucu | HTTP + JSON. Her istek ve sunucunun POST cevapları cihaz anahtarıyla HMAC-SHA256 imzalı, sayaç eski isteğin ve cevabın tekrarını engeller. | [sunucu README](../sunucu/trusens_sunucu/README.md) |
 | Telefon ↔ sunucu | HTTPS + JSON, canlı veri için SSE. | aynı |
 
 `ota_proto.h` içindeki "mod 0, her baytta CS kalkar" açıklaması eski sürümden kalmadır. Bu sürümde mod 1 kullanılır ve CS 80 bayt boyunca LOW kalır.

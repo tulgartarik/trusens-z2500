@@ -33,7 +33,7 @@ Gizli dosyaları depoya koymayın ve yedekleyin. `ota_priv.pem` kaybolursa cihaz
    - ESP: `sdkconfig.defaults` içinde `CONFIG_TRUSENS_SERVER_URL` (ya da `make menuconfig` > Trusens). Ev ağı adresi `CONFIG_TRUSENS_LAN_URL`.
    - Uygulama: `RemoteApi.kt` içinde `RemoteConfig.BASE`.
    - Yayın betiği: `araclar/yayinla.py` başındaki klasör ve sunucu satırları.
-6. **Derle ve paketle:** `kablo_hazirla.bat` kablo dosyalarını ve aynı sürümün sunucu paketini üretir. `ilk_yayin.bat` paketi sunucuya taban sürüm olarak yükler.
+6. **Derle ve paketle:** ilk kurulumda üç yonganın sürümü de 1 olmalı, bunun için ESP'de `make menuconfig` > Trusens sürümünü 1 yap. `kablo_hazirla.bat` kablo dosyalarını ve aynı sürümün sunucu paketini üretir. `ilk_yayin.bat` paketi sunucuya taban sürüm olarak yükler.
 7. Üç yongayı [kabloyla yükle](kurulum.md#3-yükleme).
 
 ## Yeni sürüm yayınlama

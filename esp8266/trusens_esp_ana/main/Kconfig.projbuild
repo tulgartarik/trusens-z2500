@@ -2,7 +2,7 @@ menu "Trusens"
 
 config TRUSENS_FW_VERSION
     int "ESP yazilim surumu (manifest 'esp.version' ile karsilastirilir)"
-    default 1
+    default 2
     range 1 2147483647
 
 config TRUSENS_PRODUCT
